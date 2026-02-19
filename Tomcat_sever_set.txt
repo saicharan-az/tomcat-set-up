@@ -1,0 +1,31 @@
+
+find / -name context.xml
+
+
+vim /opt/apache-tomcat-10.1.52/webapps/manager/META-INF/context.xml
+vim/opt/apache-tomcat-10.1.52/webapps/host-manager/META-INF/context.xml
+
+
+<role rolename="manager-gui"/>
+<role rolename="manager-script"/>
+<role rolename="manager-jmx"/>
+<role rolename="manager-status"/>
+<role rolename="admin-gui"/>
+<user username="sai" password="sai123" roles="admin-gui,manager-gui,manager-script,manager-jmx,manager-status"/>
+
+
+(Note that for Tomcat 7 onwards, the roles required to use the manager application were changed from the single manager role to the following four roles. You will need to assign the role(s) required for the functionality you wish to access.
+
+manager-gui - allows access to the HTML GUI and the status pages
+manager-script - allows access to the text interface and the status pages
+manager-jmx - allows access to the JMX proxy and the status pages
+manager-status - allows access to the status pages only)
+
+
+
+
+
+
+
+
+
